@@ -35,7 +35,7 @@ INE API -> ingest (Python) -> checked snapshot in data/ -> metrics -> Streamlit 
 1. Ingest: download the series, keep a snapshot in the repository, document the data and the
    reuse terms. Done on 2026-11-30: see [data notes](DATA.md).
 2. Checks and metrics: gaps, provisional values, year-on-year change, seasonality, foreign
-   share.
+   share. Done on 2026-11-30: see [metrics](METRICS.md).
 3. Dashboard: key figures, monthly series, season comparison.
 4. Monthly refresh with GitHub Actions.
 5. Deploy on Streamlit Community Cloud.

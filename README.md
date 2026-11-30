@@ -3,10 +3,11 @@
 Dashboard of tourism on Spain's Costa Blanca: who comes, how full the hotels are and how it
 changes through the year, built in Python from official open data.
 
-**Status:** the data is downloaded and checked. No charts yet.
+**Status:** the data is downloaded and the [metrics](docs/METRICS.md) are computed. No charts yet.
 
 - [Plan](docs/PLAN.md)
 - [Data notes](docs/DATA.md)
+- [Metrics and first findings](docs/METRICS.md)
 
 ```bash
 python3.12 -m venv .venv
