@@ -29,11 +29,11 @@ MEASURES = {
 }
 
 
-@st.cache_data
-def load() -> tuple[pd.DataFrame, str]:
-    values, _ = metrics.load(ROOT / "data" / "tourism.csv")
+@st.cache_data(ttl=3600)  # the snapshot is replaced by the scheduled update
+def load() -> tuple[pd.DataFrame, str, pd.Timestamp | None]:
+    values, flags = metrics.load(ROOT / "data" / "tourism.csv")
     info = json.loads((ROOT / "data" / "snapshot.json").read_text(encoding="utf-8"))
-    return metrics.add_derived(values), info["retrieved"]
+    return metrics.add_derived(values), info["retrieved"], views.provisional_since(flags)
 
 
 def card(column, label: str, data: pd.DataFrame, name: str, other: int, scale=1.0, text="{:,.0f}"):
@@ -109,17 +109,17 @@ def single_chart(
 
 st.set_page_config(page_title="Costa Blanca Tourism", layout="wide")
 st.title("Costa Blanca Tourism")
-data, retrieved = load()
+data, retrieved, provisional = load()
 latest = data["nights_total"].last_valid_index()
 region_latest = data["international_tourists"].last_valid_index()
-st.caption(
-    f"Hotel figures up to {latest:%B %Y}, retrieved on {retrieved}. "
-    f"Figures for {latest.year} are provisional."
-)
+note = f"Hotel figures up to {latest:%B %Y}. Last change retrieved on {retrieved}."
+if provisional is not None:
+    note += f" Figures from {provisional:%B %Y} on are provisional."
+st.caption(note)
 
 other = st.selectbox(f"Compare {latest.year} with", views.comparison_years(data), width=220)
 
-st.subheader(f"Costa Blanca hotels, January to {latest:%B %Y}")
+st.subheader(f"Costa Blanca hotels, {views.period_label(latest)}")
 first, second, third, fourth = st.columns(4)
 card(first, "Overnight stays", data, "nights_total", other)
 card(second, "Nights, living in Spain", data, "nights_domestic", other)
@@ -147,13 +147,17 @@ with st.expander("Table"):
     st.dataframe(wide)
 
 st.subheader(f"International tourists in the whole Comunitat Valenciana, "
-             f"January to {region_latest:%B %Y}")
+             f"{views.period_label(region_latest)}")
 st.info("These figures are for the whole region, not only for the Costa Blanca.")
+earlier = views.reference_year(data, "international_tourists", other)
+if earlier != other:
+    st.caption(f"Region figures only reach {region_latest.year}, so they are compared with "
+               f"{earlier}.")
 first, second, third = st.columns(3)
-card(first, "International tourists", data, "international_tourists", other)
-card(second, "Their total spending", data, "spend_total", other, text="€{:,.0f} M")
-spent = views.headline(data, "spend_total", other)["value"]
-arrived = views.headline(data, "international_tourists", other)["value"]
+card(first, "International tourists", data, "international_tourists", earlier)
+card(second, "Their total spending", data, "spend_total", earlier, text="€{:,.0f} M")
+spent = views.headline(data, "spend_total", earlier)["value"]
+arrived = views.headline(data, "international_tourists", earlier)["value"]
 third.metric("Spending per tourist", f"€{spent * 1e6 / arrived:,.0f}", border=True)
 left, right = st.columns(2)
 left.altair_chart(single_chart(data, "international_tourists", "Tourists per month", ",.0f"),

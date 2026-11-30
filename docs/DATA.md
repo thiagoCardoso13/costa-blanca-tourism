@@ -63,3 +63,8 @@ PYTHONPATH=src .venv/bin/python -m tourism.ingest
 
 The snapshot is rewritten only when a figure changes. Revised values are accepted; the update
 stops if a month that was already stored is missing.
+
+The [Update data](../.github/workflows/data.yml) workflow runs this every Monday, tests the new
+snapshot and commits it only if figures changed. If a step fails, nothing is committed. The
+figures quoted in [METRICS.md](METRICS.md) are those of the date written there and are not
+updated automatically.

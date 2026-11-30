@@ -17,6 +17,27 @@ def comparison_years(values: pd.DataFrame) -> list[int]:
     return [y for y in range(latest - 1, FIRST_COMPARISON - 1, -1) if y not in LEFT_OUT]
 
 
+def reference_year(values: pd.DataFrame, column: str, chosen: int) -> int:
+    """The chosen year, or the year before the series' latest one if that is earlier.
+
+    The region figures arrive after the hotel ones, so early in a year they are still in the
+    previous year and must not be compared with themselves.
+    """
+    return min(chosen, values[column].last_valid_index().year - 1)
+
+
+def period_label(until: pd.Timestamp) -> str:
+    if until.month == 1:
+        return f"{until:%B %Y}"
+    return f"January to {until:%B %Y}"
+
+
+def provisional_since(flags: pd.DataFrame) -> pd.Timestamp | None:
+    """The first month with a provisional figure in any series."""
+    months = flags.index[flags.any(axis=1)]
+    return months.min() if len(months) else None
+
+
 def headline(values: pd.DataFrame, column: str, other: int) -> dict:
     """Year to date figure of the latest year and its change against another year.
 
