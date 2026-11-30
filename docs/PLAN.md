@@ -1,0 +1,48 @@
+# Costa Blanca tourism dashboard: plan
+
+## Goal
+
+Answer with official data how tourism on the Costa Blanca behaves: season, domestic against
+foreign visitors, hotel occupancy and change from year to year. Everything in Python and
+everything free.
+
+## Data
+
+INE JSON API. Checked on 2026-11-30 that these tables return the series below.
+
+| Table | Content used | Area |
+|---|---|---|
+| 2039 | Hotel travellers and overnight stays, residents of Spain and abroad | Costa Blanca |
+| 2013 | Open hotels, rooms, bed places and occupancy rates | Costa Blanca |
+| 10823 | International tourists | Comunitat Valenciana |
+| 10839 | Spending by international tourists | Comunitat Valenciana |
+
+International tourists and spending are only used at region level (Comunitat Valenciana), so
+the dashboard must label them as such and not present them as Costa Blanca figures. Hotel
+figures cover hotels only, not holiday rentals or campsites.
+
+## Architecture
+
+```
+INE API -> ingest (Python) -> checked snapshot in data/ -> metrics -> Streamlit dashboard
+                ^
+          GitHub Actions (monthly)
+```
+
+## Phases
+
+0. Skeleton: package, placeholder dashboard, test, CI.
+1. Ingest: download the series, keep a snapshot in the repository, document the data and the
+   reuse terms.
+2. Checks and metrics: gaps, provisional values, year-on-year change, seasonality, foreign
+   share.
+3. Dashboard: key figures, monthly series, season comparison.
+4. Monthly refresh with GitHub Actions.
+5. Deploy on Streamlit Community Cloud.
+6. Present: README with findings, demo GIF, portfolio, LinkedIn.
+
+## To verify before relying on it
+
+- INE reuse terms and the attribution they require.
+- How INE marks provisional values in the API.
+- First month available for each series.
