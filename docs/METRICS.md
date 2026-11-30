@@ -28,7 +28,7 @@ Costa Blanca hotels, January to October 2026:
 | Overnight stays | +2.1% | +6.5% |
 | of which residents of Spain | +1.1% | -15.1% |
 | of which residents abroad | +2.6% | +26.3% |
-| Travellers | +1.3% | +10.8% |
+| Travellers | +1.2% | +10.8% |
 | Bed occupancy | +0.6 points | -1.8 points |
 | Foreign share of nights | +0.4 points | +9.4 points |
 
@@ -40,7 +40,7 @@ Comunitat Valenciana (the whole region), January to September 2026:
 
 | | against 2025 | against 2019 |
 |---|---|---|
-| International tourists | +9.4% | +40.0% |
+| International tourists | +9.3% | +40.0% |
 | Their total spending | +10.0% | +83.3% |
 
 Spending is in current euros: it is not adjusted for inflation, so part of the rise since
