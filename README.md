@@ -3,9 +3,10 @@
 Dashboard of tourism on Spain's Costa Blanca: who comes, how full the hotels are and how it
 changes through the year, built in Python from official open data.
 
-**Status:** skeleton. No data or charts yet.
+**Status:** the data is downloaded and checked. No charts yet.
 
 - [Plan](docs/PLAN.md)
+- [Data notes](docs/DATA.md)
 
 ```bash
 python3.12 -m venv .venv
@@ -13,3 +14,11 @@ python3.12 -m venv .venv
 .venv/bin/pytest
 .venv/bin/streamlit run app.py
 ```
+
+## Data
+
+```bash
+PYTHONPATH=src .venv/bin/python -m tourism.ingest
+```
+
+Prepared by the author using data extracted from the INE website: www.ine.es

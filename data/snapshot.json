@@ -1,0 +1,21 @@
+{
+  "retrieved": "2026-11-30",
+  "last_month": {
+    "bed_occupancy": "2026-10",
+    "bed_places": "2026-10",
+    "international_tourists": "2026-09",
+    "nights_domestic": "2026-10",
+    "nights_foreign": "2026-10",
+    "open_hotels": "2026-10",
+    "room_occupancy": "2026-10",
+    "rooms": "2026-10",
+    "spend_per_tourist": "2026-09",
+    "spend_per_tourist_day": "2026-09",
+    "spend_total": "2026-09",
+    "staff": "2026-10",
+    "travellers_domestic": "2026-10",
+    "travellers_foreign": "2026-10",
+    "trip_length": "2026-09",
+    "weekend_bed_occupancy": "2026-10"
+  }
+}

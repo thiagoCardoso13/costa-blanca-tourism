@@ -33,16 +33,10 @@ INE API -> ingest (Python) -> checked snapshot in data/ -> metrics -> Streamlit 
 
 0. Skeleton: package, placeholder dashboard, test, CI.
 1. Ingest: download the series, keep a snapshot in the repository, document the data and the
-   reuse terms.
+   reuse terms. Done on 2026-11-30: see [data notes](DATA.md).
 2. Checks and metrics: gaps, provisional values, year-on-year change, seasonality, foreign
    share.
 3. Dashboard: key figures, monthly series, season comparison.
 4. Monthly refresh with GitHub Actions.
 5. Deploy on Streamlit Community Cloud.
 6. Present: README with findings, demo GIF, portfolio, LinkedIn.
-
-## To verify before relying on it
-
-- INE reuse terms and the attribution they require.
-- How INE marks provisional values in the API.
-- First month available for each series.
