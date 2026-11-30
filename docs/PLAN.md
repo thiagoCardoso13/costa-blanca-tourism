@@ -39,5 +39,6 @@ INE API -> ingest (Python) -> checked snapshot in data/ -> metrics -> Streamlit 
 3. Dashboard: key figures, monthly series, season comparison. Done on 2026-11-30.
 4. Monthly refresh with GitHub Actions. Done on 2026-11-30: a weekly run that only commits
    changed figures.
-5. Deploy on Streamlit Community Cloud.
+5. Deploy on Streamlit Community Cloud. Done on 2026-11-30 (Python 3.12, no secrets):
+   <https://thiagocardoso13-costa-blanca-tourism-app-nobtcf.streamlit.app/>
 6. Present: README with findings, demo GIF, portfolio, LinkedIn.
