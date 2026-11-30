@@ -41,5 +41,5 @@ INE API -> ingest (Python) -> checked snapshot in data/ -> metrics -> Streamlit 
    changed figures.
 5. Deploy on Streamlit Community Cloud. Done on 2026-11-30 (Python 3.12, no secrets):
    <https://thiagocardoso13-costa-blanca-tourism-app-nobtcf.streamlit.app/>
-6. Present: README with findings, demo GIF, portfolio, LinkedIn. README and GIF done on
-   2026-11-30.
+6. Present: README with findings, demo GIF, portfolio, LinkedIn. Done on 2026-11-30; the
+   LinkedIn post is scheduled for 2027-01-19.
