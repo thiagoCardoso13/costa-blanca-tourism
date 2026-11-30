@@ -3,7 +3,10 @@
 Dashboard of tourism on Spain's Costa Blanca: who comes, how full the hotels are and how it
 changes through the year, built in Python from official open data.
 
-**Status:** the data is downloaded and the [metrics](docs/METRICS.md) are computed. No charts yet.
+**Status:** the dashboard runs locally. Monthly refresh and a live version come next.
+
+It shows the year to date against an earlier year, the shape of the season, nights by guests
+living in Spain or abroad, and international tourists and spending for the whole region.
 
 - [Plan](docs/PLAN.md)
 - [Data notes](docs/DATA.md)

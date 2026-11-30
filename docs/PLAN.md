@@ -36,7 +36,7 @@ INE API -> ingest (Python) -> checked snapshot in data/ -> metrics -> Streamlit 
    reuse terms. Done on 2026-11-30: see [data notes](DATA.md).
 2. Checks and metrics: gaps, provisional values, year-on-year change, seasonality, foreign
    share. Done on 2026-11-30: see [metrics](METRICS.md).
-3. Dashboard: key figures, monthly series, season comparison.
+3. Dashboard: key figures, monthly series, season comparison. Done on 2026-11-30.
 4. Monthly refresh with GitHub Actions.
 5. Deploy on Streamlit Community Cloud.
 6. Present: README with findings, demo GIF, portfolio, LinkedIn.
