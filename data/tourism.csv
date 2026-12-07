@@ -799,6 +799,7 @@ month,series,value,provisional
 2026-07,international_tourists,1634084.0,True
 2026-08,international_tourists,1680932.0,True
 2026-09,international_tourists,1335631.0,True
+2026-10,international_tourists,1220635.0,True
 1999-01,nights_domestic,222193.0,False
 1999-02,nights_domestic,240949.0,False
 1999-03,nights_domestic,323942.0,False
@@ -2409,6 +2410,7 @@ month,series,value,provisional
 2026-07,spend_per_tourist,1515.0,True
 2026-08,spend_per_tourist,1423.0,True
 2026-09,spend_per_tourist,1413.0,True
+2026-10,spend_per_tourist,1262.0,True
 2015-10,spend_per_tourist_day,86.0,False
 2015-11,spend_per_tourist_day,105.0,False
 2015-12,spend_per_tourist_day,93.0,False
@@ -2541,6 +2543,7 @@ month,series,value,provisional
 2026-07,spend_per_tourist_day,153.0,True
 2026-08,spend_per_tourist_day,144.0,True
 2026-09,spend_per_tourist_day,140.0,True
+2026-10,spend_per_tourist_day,149.0,True
 2015-10,spend_total,547.51,False
 2015-11,spend_total,282.48,False
 2015-12,spend_total,314.31,False
@@ -2673,6 +2676,7 @@ month,series,value,provisional
 2026-07,spend_total,2475.45,True
 2026-08,spend_total,2392.08,True
 2026-09,spend_total,1886.62,True
+2026-10,spend_total,1540.59,True
 1999-01,staff,4836.0,False
 1999-02,staff,5431.0,False
 1999-03,staff,5691.0,False
@@ -3807,6 +3811,7 @@ month,series,value,provisional
 2026-07,trip_length,9.9,True
 2026-08,trip_length,9.88,True
 2026-09,trip_length,10.1,True
+2026-10,trip_length,8.45,True
 2005-01,weekend_bed_occupancy,56.04,False
 2005-02,weekend_bed_occupancy,68.19,False
 2005-03,weekend_bed_occupancy,74.82,False
